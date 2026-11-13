@@ -1,11 +1,12 @@
 import type { SessionConfig } from "../../../types";
+import { promptServiceSlides } from "./slides";
 
 export const sessionConfig: SessionConfig = {
   id: "session-04",
   session: 4,
-  title: "피그마 4회차",
+  title: "GPT와 프롬프트 · 서비스 기획",
   releaseDate: "2026-11-14",
   accessCode: "FIGMA21114",
   attachments: [],
-  sections: [{ id: "section-01", title: "강의 준비 중" }],
+  sections: promptServiceSlides.map(({ id, title }) => ({ id, title })),
 };
