@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "찍먹 IT | 생성형 AI 강의 플랫폼",
   description: "배우고, 만들고, 성장하는 웹 기반 IT 강의 플랫폼",
+  appleWebApp: { capable: true, title: "찍먹 IT", statusBarStyle: "default" },
+  icons: { apple: "/icon-192x192.png" },
   openGraph: {
     title: "찍먹 IT | 생성형 AI 강의 플랫폼",
     description: "배우고, 만들고, 성장하는 웹 기반 IT 강의 플랫폼",

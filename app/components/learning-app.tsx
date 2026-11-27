@@ -32,6 +32,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
+import { InstallAppButton } from "./install-app-button";
 import { AttachmentItem } from "./attachment-item";
 import { CourseLearningContent, HomeworkReferenceLink, type CourseContentTab } from "./course-learning-content";
 import { courseConfig as figmaClass2 } from "@/src/lectures/figma/figma-class-2/course.config";
@@ -276,8 +277,9 @@ function LoginScreen({
     <main className="relative min-h-screen overflow-hidden bg-[#f8faff] px-5 py-8 sm:px-8 lg:px-12">
       <div className="pointer-events-none absolute -left-28 -top-28 h-96 w-96 rounded-full bg-blue-200/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -right-20 h-[30rem] w-[30rem] rounded-full bg-indigo-100/60 blur-3xl" />
-      <header className="relative mx-auto w-full max-w-[1440px]">
+      <header className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4">
         <BrandMark />
+        <InstallAppButton />
       </header>
       <section className="relative mx-auto mt-8 grid min-h-[calc(100vh-10rem)] w-full max-w-[1440px] overflow-hidden rounded-[30px] border border-white/90 bg-white shadow-[0_28px_80px_rgba(44,74,132,.12)] lg:grid-cols-[1.14fr_.86fr]">
         <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#f6f9ff] via-white to-[#edf4ff] p-14 lg:flex lg:flex-col lg:justify-between">
@@ -469,6 +471,7 @@ function DashboardShell({
             <span className="py-3.5 text-sm">강의와 회차를 확인해보세요</span>
           </div>
           <div className="ml-auto flex items-center gap-3">
+            <InstallAppButton />
             <button
               aria-label="알림"
               className="focus-ring rounded-xl p-2.5 text-[#667085] hover:bg-[#f4f7fc]"

@@ -28,6 +28,12 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Learn More
 
+### PWA installation
+
+The login page and dashboard header provide an **앱 설치** button. Chrome and Edge open the native installation prompt when available. iPhone and iPad users see Safari's **Share → Add to Home Screen** instructions. The button is hidden when running as an installed app.
+
+For local HTTPS testing, run `pnpm dev --experimental-https` and open the HTTPS URL printed by Next.js. On a phone, use an HTTPS address with a certificate trusted by that device. Verify `/manifest.webmanifest` and both manifest icons load, then test installation, cancellation, and launching the installed app. Browsers control when native installation is offered; otherwise the button shows installation instructions. This feature adds home screen installation; offline caching and push notifications require separate implementation.
+
 To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
