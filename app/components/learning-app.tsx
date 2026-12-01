@@ -877,6 +877,7 @@ function SessionList({
                   </span>
                   <span className="mt-1 block text-xs text-[#98a2b3]">
                     {formatDate(session.releaseDate)} 공개
+                    {session.startTime && session.endTime && ` · ${session.startTime}–${session.endTime} (3시간)`}
                   </span>
                 </span>
               </button>

@@ -18,6 +18,8 @@ export type SessionConfig = {
   session: number;
   title: string;
   releaseDate: string;
+  startTime?: string;
+  endTime?: string;
   accessCode: string;
   attachments: Attachment[];
   sections: SectionMeta[];

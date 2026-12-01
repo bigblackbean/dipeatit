@@ -1,0 +1,16 @@
+▲ Next.js 16.3.4 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.29:3000
+✓ Ready in 1662ms
+✓ Running next.config.ts took 112ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following mandatory changes were made to your tsconfig.json:
+
+  	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+
+
+○ Compiling / ...
+ GET / 200 in 8.1s (next.js: 7.7s, application-code: 329ms)
+ GET / 200 in 67ms (next.js: 7ms, application-code: 59ms)
+ GET /manifest.webmanifest 200 in 1192ms (next.js: 1140ms, application-code: 51ms)

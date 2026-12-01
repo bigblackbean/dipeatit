@@ -1,0 +1,9 @@
+.cover::after { content: none; }
+.dense { padding-top: 3cqw; }
+.grid { grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; row-gap: .2cqw; }
+.dense .grid li { padding: .65cqw 0; font-size: 1.45cqw; line-height: 1.5; }
+.visual img { max-height: 31cqw; }
+.comparison { display: flex; flex-direction: column; gap: 1.5cqw; width: 100%; padding: 2cqw; background: white; border-radius: 1cqw; }
+.comparison small { font-size: 1cqw; color: #667085; }
+.comparison > div { display: flex; align-items: center; gap: .7cqw; font-size: 1.1cqw; }
+.comparison b { padding: 1cqw; border-radius: .5cqw; background: #e6edfc; }
