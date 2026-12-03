@@ -6,6 +6,7 @@ import { authenticate, canOpenSession, resolveViewerLocation } from "../src/lect
 import { courses } from "../src/lectures/registry";
 import { courseConfig as course } from "../src/lectures/figma/figma-class-3/course.config";
 import { introSlides } from "../src/lectures/figma/figma-class-3/session-01/slides";
+import { componentSlides } from "../src/lectures/figma/figma-class-3/session-02/slides";
 
 test("third cohort registers ten evening classes and an isolated login", () => {
   assert.ok(courses.includes(course));
@@ -50,4 +51,26 @@ test("revised lesson retains 28 slides in order with the requested removals", ()
   assert.deepEqual(course.sessions[0].sections, introSlides.map(({ id, title }) => ({ id, title })));
   const location = resolveViewerLocation(authenticate("figma3", "figma123")!, new URLSearchParams({ course: course.id, session: "session-01", section: "28" }), () => false, "2026-12-01");
   assert.equal(location?.index, 27);
+});
+
+test("session 2 publishes all 40 component slides with its own materials and navigation", () => {
+  const session = course.sessions[1];
+  assert.equal(session.title, "컴포넌트와 인스턴스");
+  assert.equal(componentSlides.length, 40);
+  assert.deepEqual(session.sections, componentSlides.map(({ id, title }) => ({ id, title })));
+  assert.deepEqual(componentSlides.map(s => s.sourcePage), Array.from({ length: 40 }, (_, i) => i + 1));
+  assert.deepEqual(componentSlides.map(s => s.id), Array.from({ length: 40 }, (_, i) => `section-${String(i + 1).padStart(2, "0")}`));
+  for (const slide of componentSlides) {
+    assert.ok(slide.body.length);
+    for (const path of slide.images) assert.ok(existsSync(join(process.cwd(), "public", path)));
+  }
+  assert.equal(componentSlides[16].title, "컴포넌트 속성 5가지");
+  assert.equal(componentSlides[25].title, "Slot Property (심화)");
+  assert.equal(componentSlides[38].images.length, 1);
+  assert.equal(componentSlides[39].body.length, 5);
+  assert.deepEqual(session.attachments, [{ name: "2회차 수업자료 (Google Drive)", url: "https://drive.google.com/drive/folders/1qNoKLWaaQcW2y-XBx3m0UDJlTPuBDxs1" }]);
+  const params = new URLSearchParams({ course: course.id, session: session.id, section: "40" });
+  const auth = authenticate("figma3", "figma123")!;
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-02"), null);
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-03")?.index, 39);
 });

@@ -1,0 +1,11 @@
+.cover::after { content: none; }
+.slide .coverBody { width: 85%; }
+.slide .coverBody p { margin-top: 0; font-size: 1.8cqw; }
+.slide a:focus-visible { outline: .2cqw solid #1954cb; outline-offset: .3cqw; }
+.slide .points a { color: #1954cb; text-decoration: underline; text-underline-offset: .3cqw; }
+.dense .points { gap: .5cqw; }
+.dense .points li { padding: .6cqw 0; font-size: 1.55cqw; }
+.visual img { max-height: 31cqw; }
+.examples { display: flex; flex-direction: column; gap: 1.1cqw; width: 100%; padding: 2cqw; background: white; border: .07cqw solid #dfe4ed; border-radius: 1cqw; }
+.examples > span { font-size: .8cqw; color: #667085; letter-spacing: .08em; margin-bottom: .5cqw; }
+.examples > div { padding: 1.2cqw; background: #e9effc; border-radius: .5cqw; color: #1954cb; font-size: 1.2cqw; line-height: 1.6; }
