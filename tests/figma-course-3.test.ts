@@ -7,6 +7,7 @@ import { courses } from "../src/lectures/registry";
 import { courseConfig as course } from "../src/lectures/figma/figma-class-3/course.config";
 import { introSlides } from "../src/lectures/figma/figma-class-3/session-01/slides";
 import { componentSlides } from "../src/lectures/figma/figma-class-3/session-02/slides";
+import { responsiveSlides } from "../src/lectures/figma/figma-class-3/session-03/slides";
 
 test("third cohort registers ten evening classes and an isolated login", () => {
   assert.ok(courses.includes(course));
@@ -73,4 +74,24 @@ test("session 2 publishes all 40 component slides with its own materials and nav
   const auth = authenticate("figma3", "figma123")!;
   assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-02"), null);
   assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-03")?.index, 39);
+});
+
+test("session 3 publishes the complete responsive lesson, diagrams, homework, and materials", () => {
+  const session = course.sessions[2];
+  assert.equal(session.title, "반응형 디자인");
+  assert.equal(responsiveSlides.length, 14);
+  assert.deepEqual(session.sections, responsiveSlides.map(({ id, title }) => ({ id, title })));
+  assert.deepEqual(responsiveSlides.map(s => s.sourcePage), Array.from({ length: 14 }, (_, i) => i + 1));
+  assert.deepEqual(responsiveSlides.map(s => s.id), Array.from({ length: 14 }, (_, i) => `section-${String(i + 1).padStart(2, "0")}`));
+  assert.deepEqual(responsiveSlides.filter(s => s.constraint).map(s => s.constraint), ["leftTop", "rightTop", "leftBottom", "rightBottom", "leftRight", "topBottom", "center", "scale"]);
+  assert.equal(responsiveSlides[10].diagram, "wrap");
+  assert.equal(responsiveSlides[11].diagram, "columns");
+  assert.ok(existsSync(join(process.cwd(), "public", responsiveSlides[12].image!)));
+  assert.equal(responsiveSlides[13].links?.length, 3);
+  for (const link of responsiveSlides[13].links!) assert.equal(new URL(link.url).hostname, "help.figma.com");
+  assert.deepEqual(session.attachments, [{ name: "3회차 수업자료 (Google Drive)", url: "https://drive.google.com/drive/folders/1CRREciav4yKTtpKlv0iD7eITmbRPUF66" }]);
+  const params = new URLSearchParams({ course: course.id, session: session.id, section: "14" });
+  const auth = authenticate("figma3", "figma123")!;
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-03"), null);
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-04")?.index, 13);
 });

@@ -18,7 +18,7 @@ export const introSlides: IntroSlide[] = [
     "body": [
       "1. UI/UX와 Figma 시작",
       "2. 컴포넌트와 인스턴스",
-      "3. Auto Layout 심화·썸네일",
+      "3. 반응형 디자인",
       "4. Component 기초",
       "5. Variant와 Properties",
       "6. Community·Plugin·AI",
