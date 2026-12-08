@@ -4,8 +4,9 @@ import { sections } from "./session-01/page";
 import { IntroLessonSlide } from "./session-01/intro-lesson-slide";
 import { sections as componentSections } from "./session-02/page";
 import { sections as responsiveSections } from "./session-03/page";
+import { sections as prototypeSections } from "./session-04/page";
 
-const lessonSections = [sections, componentSections, responsiveSections];
+const lessonSections = [sections, componentSections, responsiveSections, prototypeSections];
 
 export const courseSlides: Record<string, SlideComponent[]> = Object.fromEntries(
   courseConfig.sessions.map(session => {
