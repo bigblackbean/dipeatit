@@ -8,6 +8,36 @@ import { courseConfig as course } from "../src/lectures/figma/figma-class-3/cour
 import { introSlides } from "../src/lectures/figma/figma-class-3/session-01/slides";
 import { componentSlides } from "../src/lectures/figma/figma-class-3/session-02/slides";
 import { responsiveSlides } from "../src/lectures/figma/figma-class-3/session-03/slides";
+import { designSystemMaterials, designSystemSlides } from "../src/lectures/figma/figma-class-3/session-05/slides";
+
+test("session 5 publishes the complete design system PPT with materials and release navigation", () => {
+  const session = course.sessions[4];
+  assert.equal(session.title, "Figma 디자인 시스템과 AI 활용");
+  assert.equal(designSystemSlides.length, 69);
+  assert.deepEqual(designSystemSlides.map(slide => slide.sourcePage), Array.from({ length: 69 }, (_, i) => i + 1));
+  assert.deepEqual(session.sections, designSystemSlides.map(({ id, title }) => ({ id, title })));
+  assert.deepEqual(session.attachments.map(material => material.url), [
+    "https://uicolors.app/generate/eda4c4?utm_source=chatgpt.com",
+    "https://styles.refero.design/",
+    "https://mui.com/material-ui/getting-started/",
+  ]);
+  assert.deepEqual(session.attachments, designSystemMaterials);
+  for (const [index, slide] of designSystemSlides.entries()) {
+    assert.equal(slide.id, `section-${String(index + 1).padStart(2, "0")}`);
+    assert.ok(slide.body.length);
+    if (slide.image) assert.ok(existsSync(join(process.cwd(), "public", slide.image)));
+  }
+  assert.equal(designSystemSlides[7].formLabels?.length, 8);
+  assert.equal(designSystemSlides[14].flow?.length, 12);
+  assert.ok(designSystemSlides[46].tree?.includes("FormField / ConfirmPassword"));
+  assert.equal(designSystemSlides[47].formLabels?.length, 8);
+  assert.ok(designSystemSlides[66].body.some(line => line.includes("Detach 금지")));
+  assert.equal(session.accessCode, "FIGMA31210");
+  const auth = authenticate("figma3", "figma123")!;
+  const params = new URLSearchParams({ course: course.id, session: session.id, section: "69" });
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-09"), null);
+  assert.equal(resolveViewerLocation(auth, params, () => false, "2026-12-10")?.index, 68);
+});
 
 test("third cohort registers ten evening classes and an isolated login", () => {
   assert.ok(courses.includes(course));

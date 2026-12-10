@@ -3,10 +3,11 @@ import { introSlides } from "./session-01/slides";
 import { componentSlides } from "./session-02/slides";
 import { responsiveMaterialsUrl, responsiveSlides } from "./session-03/slides";
 import { sessionConfig as prototypeSession } from "../figma-class-2/session-03/session.config";
+import { designSystemMaterials, designSystemSlides } from "./session-05/slides";
 
 const days = [1, 3, 4, 8, 10, 15, 17, 18, 22, 24];
-const titles = ["UI/UX와 Figma 시작", "컴포넌트와 인스턴스", "반응형 디자인", prototypeSession.title, "Variant와 Properties", "Community·Plugin·AI", "Prototype", "Variables", "Design System", "종합 프로젝트·바이브코딩"];
-const lessonSlides = [introSlides, componentSlides, responsiveSlides, prototypeSession.sections];
+const titles = ["UI/UX와 Figma 시작", "컴포넌트와 인스턴스", "반응형 디자인", prototypeSession.title, "Figma 디자인 시스템과 AI 활용", "Community·Plugin·AI", "Prototype", "Variables", "Design System", "종합 프로젝트·바이브코딩"];
+const lessonSlides = [introSlides, componentSlides, responsiveSlides, prototypeSession.sections, designSystemSlides];
 const materialsUrls = [
   "https://drive.google.com/drive/folders/1LYKUD9QF3XstvrCiYTRu-MYtmlQKcyxX",
   "https://drive.google.com/drive/folders/1qNoKLWaaQcW2y-XBx3m0UDJlTPuBDxs1",
@@ -32,6 +33,7 @@ export const courseConfig: CourseConfig = {
     accessCode: `FIGMA312${String(day).padStart(2, "0")}`,
     attachments: index === 3
       ? prototypeSession.attachments.map(attachment => ({ ...attachment, name: "4회차 프로토타입 실습 파일 (Figma)" }))
+      : index === 4 ? designSystemMaterials
       : materialsUrls[index] ? [{ name: `${index + 1}회차 수업자료 (Google Drive)`, url: materialsUrls[index] }] : [],
     sections: (lessonSlides[index] ?? [{ id: "section-01", title: "수업자료 준비 중" }]).map(({ id, title }) => ({ id, title })),
   })),
