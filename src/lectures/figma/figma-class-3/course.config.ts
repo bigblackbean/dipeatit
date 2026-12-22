@@ -6,10 +6,11 @@ import { sessionConfig as prototypeSession } from "../figma-class-2/session-03/s
 import { designSystemMaterials, designSystemSlides } from "./session-05/slides";
 import { devModeSlides } from "./session-06/slides";
 import { guidelineMaterials, guidelineSlides } from "./session-07/slides";
+import { vibeSlides } from "./session-09/slides";
 
 const days = [1, 3, 4, 8, 10, 15, 17, 18, 22, 24];
-const titles = ["UI/UX와 Figma 시작", "컴포넌트와 인스턴스", "반응형 디자인", prototypeSession.title, "Figma 디자인 시스템과 AI 활용", "Figma Dev Mode와 HTML/CSS", "Figma 가이드라인과 그리드 시스템", "Variables", "Design System", "종합 프로젝트·바이브코딩"];
-const lessonSlides = [introSlides, componentSlides, responsiveSlides, prototypeSession.sections, designSystemSlides, devModeSlides, guidelineSlides];
+const titles = ["UI/UX와 Figma 시작", "컴포넌트와 인스턴스", "반응형 디자인", prototypeSession.title, "Figma 디자인 시스템과 AI 활용", "Figma Dev Mode와 HTML/CSS", "Figma 가이드라인과 그리드 시스템", "Variables", "AI 툴을 활용한 바이브코딩 · 1회차", "종합 프로젝트·바이브코딩"];
+const lessonSlides = [introSlides, componentSlides, responsiveSlides, prototypeSession.sections, designSystemSlides, devModeSlides, guidelineSlides, undefined, vibeSlides];
 const materialsUrls = [
   "https://drive.google.com/drive/folders/1LYKUD9QF3XstvrCiYTRu-MYtmlQKcyxX",
   "https://drive.google.com/drive/folders/1qNoKLWaaQcW2y-XBx3m0UDJlTPuBDxs1",
