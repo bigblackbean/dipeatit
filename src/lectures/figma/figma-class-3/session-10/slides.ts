@@ -1,6 +1,11 @@
+import { gitSlides } from "./git-slides";
+
+export type GitDiagram = "history" | "repository" | "branch" | "pr" | "tags" | "semver" | "release";
+
 export type AiDesignSlide = {
-  id: string; sourcePage: number; eyebrow: string; title: string;
-  kind: "cover" | "cards" | "flow" | "compare" | "list" | "code" | "buttons" | "signup";
+  id: string; sourcePage: number | null; eyebrow: string; title: string;
+  kind: "cover" | "cards" | "flow" | "compare" | "list" | "code" | "buttons" | "signup" | "diagram";
+  diagram?: GitDiagram;
   panels: { title: string; lines: string[] }[];
   summary?: string; note?: string; codeLabel?: string; code?: string; sources?: string[];
 };
@@ -8,7 +13,7 @@ export type AiDesignSlide = {
 export const aiDesignMaterialsUrl = "https://drive.google.com/drive/folders/14yjTSstkidXI0unknp1amzvMn8W4Hs_O";
 
 // Source: Figma 디자인 시스템과 AI 기반 서비스 개발·운영 (33 slides).
-export const aiDesignSlides: AiDesignSlide[] = [
+const originalSlides: AiDesignSlide[] = [
   {"id":"section-01","sourcePage":1,"eyebrow":"FIGMA × AI / DESIGN SYSTEM","title":"Figma 디자인 시스템과 AI 기반 서비스 개발·운영","kind":"cover","panels":[],"note":"","summary":"디자인 규칙을 코드와 AI 작업 환경에 연결하는 실무 과정"},
   {"id":"section-02","sourcePage":2,"eyebrow":"수업 안내","title":"오늘 배우는 디자인 시스템 운영 방식","kind":"list","panels":[{"title":"01 / Figma 관리","lines":["디자인 시스템과 서비스 화면을 구분하고 승인된 시안을 관리"]},{"title":"02 / 데이터화","lines":["Variables를 JSON 토큰으로 변환하고 코드에 연결"]},{"title":"03 / AI 개발","lines":["MCP와 공통 컴포넌트, AGENTS.md를 기반으로 작업"]},{"title":"04 / 검증 및 운영","lines":["규칙 검사, 시안 비교, 버전 및 변경 관리"]},{"title":"05 / 실습","lines":["회원가입 페이지 구현 후 로그인 화면 확장과 브랜드 변경"]}],"note":"최종 목표: 새 화면에서도 동일한 디자인 규칙을 유지하는 개발 환경 구축"},
   {"id":"section-03","sourcePage":3,"eyebrow":"01 / 개념","title":"AI가 화면을 만들 때 일관성이 깨지는 이유","kind":"buttons","panels":[{"title":"개별 구현","lines":[]},{"title":"공통 Button 재사용","lines":[]}],"note":"화면의 모양만 전달하기보다 재사용할 규칙과 코드 자산을 제공한다","summary":"같은 디자인을 보고도 세션과 화면마다 다른 스타일을 생성할 수 있다"},
@@ -43,3 +48,11 @@ export const aiDesignSlides: AiDesignSlide[] = [
   {"id":"section-32","sourcePage":32,"eyebrow":"부록 / AI 작업 지침","title":"실습용 AGENTS.md 예시","kind":"code","panels":[{"title":"사용 방법","lines":["프로젝트 최상위에 저장한다.","CLAUDE.md 사용 시 같은 기준을 참조하도록 설정한다.","AI에게 처음부터 지침을 확인하도록 요청한다."]}],"note":"문서는 행동 규칙이며, 검사와 승인 절차가 실제 변경을 통제한다","codeLabel":"AGENTS.md","code":"# UI 작업 규칙\n- 작업 전 design-system/의 문서를 읽는다.\n- 등록된 디자인 토큰과 UI를 재사용한다.\n- 확정된 Figma Frame을 조회한다.\n- 새로운 토큰과 UI는 승인 후 추가한다.\n- 독립 검사 도구를 실행한다.\n- 실패한 검사는 수정 후 재실행한다.\n- 테스트 기준을 임의 변경하지 않는다."},
   {"id":"section-33","sourcePage":33,"eyebrow":"마무리","title":"프로젝트 규모에 맞춰 디자인 시스템을 확장한다","kind":"cards","panels":[{"title":"Level 1 / 기본","lines":["Figma Variables, JSON, Guidelines, AGENTS.md, MCP"]},{"title":"Level 2 / 코드","lines":["공통 UI, Code Connect 또는 매핑 파일, Storybook"]},{"title":"Level 3 / 검증","lines":["Lint, Visual Test, 접근성, CI/CD"]},{"title":"Level 4 / 통합","lines":["중앙 토큰 저장소, 버전 관리, 다중 서비스 동기화"]}],"note":"교육 실습에서는 Level 1과 Level 2를 중심으로 시작한다"}
 ];
+
+// Supplemental Git material follows the original slide 28; sourcePage stays
+// independent of the displayed page number so original PPT references remain valid.
+export const aiDesignSlides: AiDesignSlide[] = [
+  ...originalSlides.slice(0, 28),
+  ...gitSlides,
+  ...originalSlides.slice(28),
+].map((slide, index) => ({ ...slide, id: `section-${String(index + 1).padStart(2, "0")}` }));

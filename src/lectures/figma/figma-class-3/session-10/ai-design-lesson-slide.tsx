@@ -1,5 +1,6 @@
 import { aiDesignMaterialsUrl, aiDesignSlides, type AiDesignSlide } from "./slides";
 import { LessonCodeBlock } from "../session-06/lesson-code-block";
+import { GitLessonDiagram } from "./git-lesson-diagram";
 import base from "../../figma-class-2/session-01/intro-lesson-slide.module.css";
 import styles from "../session-09/vibe-lesson-slide.module.css";
 import local from "./ai-design-lesson-slide.module.css";
@@ -47,6 +48,10 @@ function SignupExample({ panels }: { panels: Panel[] }) {
 function Body({ slide }: { slide: AiDesignSlide }) {
   const { kind, panels } = slide;
   if (kind === "cover") return <div className={local.coverLink}><a className={base.materialLink} href={aiDesignMaterialsUrl} target="_blank" rel="noopener noreferrer">10회차 수업자료 (Google Drive) ↗</a></div>;
+  if (kind === "diagram" && slide.diagram) return <div className={local.gitLayout}>
+    <GitLessonDiagram diagram={slide.diagram} />
+    <div className={local.gitPanels}>{panels.map(panel => <PanelContent key={panel.title} panel={panel} />)}</div>
+  </div>;
   if (kind === "buttons") return <ButtonComparison slide={slide} />;
   if (kind === "signup") return <SignupExample panels={panels} />;
   if (kind === "flow") return <ol className={styles.flow}>{panels.map(panel => <li key={panel.title}><PanelContent panel={panel} /></li>)}</ol>;
@@ -60,7 +65,7 @@ function Body({ slide }: { slide: AiDesignSlide }) {
   return <div className={`${styles.cards} ${kind === "compare" ? styles.compare : ""}`}>{panels.map(panel => <PanelContent key={panel.title} panel={panel} />)}</div>;
 }
 
-export function AiDesignLessonSlide({ slide }: { slide: AiDesignSlide }) {
+export function AiDesignLessonSlide({ slide, number }: { slide: AiDesignSlide; number: number }) {
   const cover = slide.kind === "cover";
   return <div className={base.container}>
     <article className={`${base.slide} ${styles.slide} ${local.slide} ${cover ? styles.cover : ""}`} data-figma3-ai-design-slide={slide.id}>
@@ -74,7 +79,7 @@ export function AiDesignLessonSlide({ slide }: { slide: AiDesignSlide }) {
         {slide.note && <p className={styles.note}>{slide.note}</p>}
         {slide.sources && <div className={local.sources}>{slide.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">공식 참고자료 {slide.sources!.length > 1 ? i + 1 : ""} ↗</a>)}</div>}
       </div>
-      <footer className={base.footer}><span>FIGMA 3 · AI DESIGN SYSTEM</span><span>{String(slide.sourcePage).padStart(2, "0")} / {aiDesignSlides.length}</span></footer>
+      <footer className={base.footer}><span>FIGMA 3 · AI DESIGN SYSTEM</span><span>{String(number).padStart(2, "0")} / {aiDesignSlides.length}</span></footer>
     </article>
   </div>;
 }
