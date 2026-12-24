@@ -48,10 +48,10 @@ function SignupExample({ panels }: { panels: Panel[] }) {
 function Body({ slide }: { slide: AiDesignSlide }) {
   const { kind, panels } = slide;
   if (kind === "cover") return <div className={local.coverLink}><a className={base.materialLink} href={aiDesignMaterialsUrl} target="_blank" rel="noopener noreferrer">10회차 수업자료 (Google Drive) ↗</a></div>;
-  if (kind === "diagram" && slide.diagram) return <div className={local.gitLayout}>
+  if (kind === "diagram" && slide.diagram) return <>
     <GitLessonDiagram diagram={slide.diagram} />
     <div className={local.gitPanels}>{panels.map(panel => <PanelContent key={panel.title} panel={panel} />)}</div>
-  </div>;
+  </>;
   if (kind === "buttons") return <ButtonComparison slide={slide} />;
   if (kind === "signup") return <SignupExample panels={panels} />;
   if (kind === "flow") return <ol className={styles.flow}>{panels.map(panel => <li key={panel.title}><PanelContent panel={panel} /></li>)}</ol>;
@@ -67,6 +67,7 @@ function Body({ slide }: { slide: AiDesignSlide }) {
 
 export function AiDesignLessonSlide({ slide, number }: { slide: AiDesignSlide; number: number }) {
   const cover = slide.kind === "cover";
+  const diagram = slide.kind === "diagram" && Boolean(slide.diagram);
   return <div className={base.container}>
     <article className={`${base.slide} ${styles.slide} ${local.slide} ${cover ? styles.cover : ""}`} data-figma3-ai-design-slide={slide.id}>
       <header className={base.header}>
@@ -74,7 +75,7 @@ export function AiDesignLessonSlide({ slide, number }: { slide: AiDesignSlide; n
         <h2>{slide.title}</h2>
         {slide.summary && <p className={styles.summary}>{slide.summary}</p>}
       </header>
-      <div className={styles.content}>
+      <div className={`${styles.content} ${diagram ? local.gitContent : ""}`}>
         <Body slide={slide} />
         {slide.note && <p className={styles.note}>{slide.note}</p>}
         {slide.sources && <div className={local.sources}>{slide.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">공식 참고자료 {slide.sources!.length > 1 ? i + 1 : ""} ↗</a>)}</div>}
