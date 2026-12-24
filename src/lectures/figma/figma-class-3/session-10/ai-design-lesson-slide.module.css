@@ -1,0 +1,16 @@
+.slide { padding-top: 3.2cqw; }
+.coverLink { margin-top: 1cqw; }
+.codeLayout { display: flex; flex: 1; min-height: 0; gap: 1.5cqw; align-items: stretch; }
+.codeLayout pre { font-size: 1.3cqw; line-height: 1.45; }
+.sources { display: flex; flex-wrap: wrap; gap: 1cqw; font-size: 1.05cqw; }
+.sources a { color: #1954cb; text-decoration: underline; text-underline-offset: .15cqw; }
+.examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7cqw; margin-top: 1.6cqw; }
+.example { display: flex; min-width: 0; min-height: 9cqw; flex-direction: column; align-items: center; justify-content: center; gap: 1cqw; border: .07cqw solid #dfe4ed; border-radius: .6cqw; background: #f7f8fa; padding: .7cqw; font-size: 1.05cqw; }
+.demoButton { display: block; width: 100%; background: #2563eb; border-radius: .5cqw; color: white; font-weight: 700; text-align: center; padding: .8cqw .3cqw; font-size: 1.15cqw; }
+.variant0 { background: #3478e5; border-radius: .15cqw; }
+.variant1 { background: #4058a8; border-radius: 2cqw; padding: 1cqw .25cqw; }
+.variant2 { background: #168b8c; border-radius: .7cqw; font-weight: 500; }
+.signupLayout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2cqw; align-items: center; }
+.signup { width: 100%; max-width: 28cqw; margin-inline: auto; display: grid; gap: .65cqw; padding: 1.3cqw; background: white; border: .1cqw solid #cbd5e1; border-radius: .8cqw; font-size: 1.12cqw; }
+.signup h3 { font-size: 1.7cqw; font-weight: 750; }
+.field { display: block; color: #667085; border: .08cqw solid #cbd5e1; border-radius: .4cqw; padding: .5cqw .8cqw; margin-top: .25cqw; }

@@ -13,7 +13,6 @@ test("cohort 3 session 9 publishes all 49 source pages in order", () => {
   assert.deepEqual(vibeSlides.map(s => s.id), Array.from({ length: 49 }, (_, i) => `section-${String(i + 1).padStart(2, "0")}`));
   assert.deepEqual(session.sections, vibeSlides.map(({ id, title }) => ({ id, title })));
   assert.equal(courseConfig.sessions[7].sections[0].title, "수업자료 준비 중");
-  assert.equal(courseConfig.sessions[9].sections[0].title, "수업자료 준비 중");
   assert.equal(vibeSlides[9].panels.length, 15);
   assert.equal(vibeSlides.filter(s => s.kind === "prompt" && s.prompt).length, 6);
   assert.ok(vibeSlides[46].prompt?.includes("OpenAI API는 아직 구현하지 않음"));

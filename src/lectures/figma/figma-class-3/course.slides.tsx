@@ -9,8 +9,9 @@ import { sections as designSystemSections } from "./session-05/page";
 import { sections as devModeSections } from "./session-06/page";
 import { sections as guidelineSections } from "./session-07/page";
 import { sections as vibeSections } from "./session-09/page";
+import { sections as aiDesignSections } from "./session-10/page";
 
-const lessonSections = [sections, componentSections, responsiveSections, prototypeSections, designSystemSections, devModeSections, guidelineSections, undefined, vibeSections];
+const lessonSections = [sections, componentSections, responsiveSections, prototypeSections, designSystemSections, devModeSections, guidelineSections, undefined, vibeSections, aiDesignSections];
 
 export const courseSlides: Record<string, SlideComponent[]> = Object.fromEntries(
   courseConfig.sessions.map(session => {
